@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Weather Prediction System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+    <h1>🌦 Weather Prediction System</h1>
+
+    <input type="text" id="city" placeholder="Enter city name">
+    <button onclick="getWeather()">Predict</button>
+
+    <select id="chartType">
+        <option value="line">Line Chart</option>
+        <option value="bar">Bar Chart</option>
+        <option value="radar">Radar</option>
+        <option value="pie">Pie</option>
+        <option value="doughnut">Doughnut</option>
+    </select>
+
+    <input type="number" id="days" value="7" min="3" max="14">
+
+    <label>
+        <input type="checkbox" id="compareMode"> Compare Cities
+    </label>
+
+    <div id="loading" style="display:none;">Loading...</div>
+    <div id="result"></div>
+
+    <h3>📜 Search History</h3>
+    <ul id="history"></ul>
+
+    <div class="chart-container">
+        <canvas id="chart"></canvas>
+    </div>
+
+    <button onclick="downloadChart()">📥 Download Chart</button>
+    <button onclick="downloadCSV()">📄 Download Data</button>
+    <button onclick="toggleMode()">🌙 Toggle Mode</button>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="script.js"></script>
+
+</body>
+</html>
